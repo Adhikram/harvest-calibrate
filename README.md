@@ -55,10 +55,11 @@ Tell your agent where your notes are and to read them. Put this in `~/.claude/CL
 
 ```md
 Notes folder: ~/notes
-At the start of a session read INDEX.md in that folder, then open the files that match the task.
+At the start of a session read INDEX.md in that folder.
+Then open the files that match the task.
 ```
 
-The second line matters. Notes nobody reads teach nothing.
+The reading part matters. Notes nobody reads teach nothing.
 
 An empty folder is fine, the skills create what they need. If you already have an Obsidian vault or any
 other layout, they follow yours.
