@@ -24,8 +24,8 @@ Two of my own runs:
 
 pstack is a good pack, and some of my best rules come from it. The run also showed me that
 [one of its skills](https://github.com/cursor/plugins/blob/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a/pstack/skills/make-bot-ui/SKILL.md#L89)
-downloads Tailscale's install script and runs it as root in the same line. That is Tailscale's own
-installer, so it may be fine for you. I want to know it before it runs on my machine, not after.
+installs Tailscale as root, straight from the web. It uses Tailscale's own installer, so it may be fine
+for you. I want to know it before it runs on my machine, not after.
 
 **[LEARNINGS.md](LEARNINGS.md) has the 15 rules I'd keep first**, each with a link to the exact file it
 came from. If you only take one thing from this repo, take that page.
@@ -39,12 +39,8 @@ claude plugin marketplace add Adhikram/harvest-calibrate
 claude plugin install harvest-calibrate@harvest-calibrate
 ```
 
-Or read the two skills first (you should, that is the whole point) and copy the folders:
-
-```bash
-git clone https://github.com/Adhikram/harvest-calibrate
-cp -R harvest-calibrate/skills/harvest harvest-calibrate/skills/calibrate ~/.claude/skills/
-```
+Or read the two skills first (you should, that is the whole point) and copy the folders `skills/harvest`
+and `skills/calibrate` into `~/.claude/skills/`.
 
 They are plain `SKILL.md` folders with no scripts and no hooks. Other agents that read `SKILL.md` files
 should be able to use them too. I tested this repo in Claude Code only.
@@ -76,7 +72,7 @@ calibrate this session
 
 1. Clones the repo and pins the commit. Never runs anything from it.
 2. Reads every skill, then the files people skip: references, evals, hooks, scripts.
-3. Looks for things you would want to know first: downloads that run at once, hidden tracking, hooks, writes to your
+3. Looks for things you would want to know first: installers that run unread, hidden tracking, hooks, writes to your
    global config.
 4. Checks your notes, so an idea you already have doesn't count as new.
 5. Shows a card with what is new, where it would go and what to skip. **Then it stops.**

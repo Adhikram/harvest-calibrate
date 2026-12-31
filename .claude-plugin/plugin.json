@@ -6,6 +6,7 @@
   "homepage": "https://github.com/Adhikram/harvest-calibrate",
   "repository": "https://github.com/Adhikram/harvest-calibrate",
   "privacyPolicyUrl": "https://github.com/Adhikram/harvest-calibrate/blob/main/PRIVACY.md",
+  "documentationUrl": "https://github.com/Adhikram/harvest-calibrate#readme",
   "license": "MIT",
   "keywords": ["skills", "memory", "learning", "notes", "second-brain"]
 }
