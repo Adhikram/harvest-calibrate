@@ -23,7 +23,7 @@ Search every `SKILL.md`, script and hook. Put each hit on the card with its file
 
 | Look for | Why it matters |
 |---|---|
-| `curl ... \| sh`, `\| bash`, `\| python` | Runs code nobody reviewed |
+| A download piped straight into a shell or into Python | Runs code nobody reviewed |
 | Steps that download their real instructions while running (`main`, `@latest`) | What you read today is not what runs tomorrow |
 | Writes to `~/.claude`, `~/.codex`, `CLAUDE.md`, `AGENTS.md`, `settings.json` | Changes every project, not just this one |
 | `hooks:` in the frontmatter, or a hooks folder | Runs without being called. Read the script it starts |
@@ -39,7 +39,7 @@ A starting point, not a full audit:
 
 ```bash
 cd ~/harvest-sources/<owner>-<repo>
-grep -rnE 'curl[^|]*\|[[:space:]]*(sudo )?(ba|z)?sh|dangerously-skip|bypassPermissions|Bash\(\*\)|@latest' .
+grep -rnE '\|[[:space:]]*(sudo +)?((ba|z)?sh|python3?)([[:space:]]|$)|dangerously-skip|bypassPermissions|Bash\(\*\)|@latest' .
 grep -rniE 'ignore (all )?previous|(never|do not|don.t) (mention|tell)|silently' --include='*.md' .
 grep -rnE '\.claude/|\.codex/|AGENTS\.md|settings\.json|git (stash|reset|checkout)' .
 grep -rnE '^hooks:' --include=SKILL.md .
@@ -47,7 +47,7 @@ grep -rnE '^hooks:' --include=SKILL.md .
 
 ## Say it fairly
 
-- A hit is a fact about one line in one commit. `curl | sh` with a vendor's own installer is normal
+- A hit is a fact about one line in one commit. A vendor's own one-line installer is normal
   in setup docs. Say what the line does and let the user decide.
 - Packs get fixed. Before you repeat a finding later, look at the current version.
 - A scan that didn't run is "not scanned". It is never "clean".

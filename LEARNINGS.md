@@ -48,7 +48,7 @@ finished.
 
 **8. Filter the reviewers, don't add them up.**
 An AI reviewer always finds something to say. "What if this is null" counts only if a caller can really
-pass null. "I'd have done it differently" is not a bug.
+send null. "I'd have done it differently" is not a bug.
 [pstack, lead judgment](https://github.com/cursor/plugins/blob/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a/pstack/skills/interrogate/references/lead-judgment.md)
 
 **9. Read the red lines of the diff.**
