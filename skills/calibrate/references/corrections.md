@@ -9,7 +9,7 @@ Search for the words of the wrong claim, not of the right one. Stop at the first
 
 1. The notes folder.
 2. The agent's own memory files.
-3. `CLAUDE.md`, `AGENTS.md`, `me.md`.
+3. `me.md`, and the user's own instructions for you.
 4. This session: a summary, another agent's report, an old tool result.
 
 ## 2. Fix it there
@@ -18,8 +18,9 @@ Search for the words of the wrong claim, not of the right one. Stop at the first
 |---|---|
 | A note that is wrong | Add a correction entry and rewrite the line in `## Now` |
 | A note that was true once | The same, and say when it changed |
-| A memory file | Edit the line |
-| `CLAUDE.md`, `AGENTS.md`, `me.md` | Show the user the new line. Change it after a yes |
+| A memory file | Show the user the line. Change it after a yes |
+| `me.md` | Show the user the new line. Change it after a yes |
+| The user's own instructions | Show the user which line is wrong. They change it, you don't |
 | A summary or another agent's report | Nothing to fix. Write down what to check next time |
 | Nowhere: you guessed | Write down what misled you, and what to check next time |
 

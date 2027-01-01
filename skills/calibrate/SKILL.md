@@ -17,8 +17,9 @@ Being asked ("calibrate this session") is the yes. If it was your idea, ask firs
 
 ## Where the notes live
 
-Look for a line `Notes folder: <path>` in the project's or the user's `CLAUDE.md` or `AGENTS.md`.
-If there is none, ask once where the notes should go (suggest `~/notes`) and offer to add that line.
+Look for a line `Notes folder: <path>` in the instructions the user gave you for this session.
+If there is none, ask once where the notes should go (suggest `~/notes`). Mention that the user can add that
+line to their own instructions, so you don't have to ask again. Don't add it for them.
 If the folder already has its own layout, follow it. If it is empty, use this one:
 
 ```txt
@@ -32,7 +33,7 @@ projects/<name>/<topic>.md    one subject per file
 ## Steps
 
 1. **Go back over the session.** Decisions, fixes, dead ends, and every time the user corrected you.
-   If code changed, run `git status`, `git diff` and `git log`: write down what happened, not what was
+   If code changed, look at what git says changed: write down what happened, not what was
    planned.
 
 2. **Corrections first.** When the user had to correct you, follow
@@ -64,7 +65,7 @@ projects/<name>/<topic>.md    one subject per file
    branch, what is committed and what isn't, next step, blockers. Replace it every time. Check branch
    and commit with git now, not from memory.
 
-8. **Commit** if the notes folder is a git repo: only the files you wrote, never with `git add -A`.
+8. **Commit** if the notes folder is a git repo: only the files you wrote, named one by one.
    Push only if the user asked or their instructions say so.
 
 9. **Report.** One line per file: what changed. Then what you dropped and why, and anything you could

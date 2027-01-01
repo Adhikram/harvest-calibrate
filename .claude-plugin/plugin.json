@@ -1,6 +1,6 @@
 {
   "name": "harvest-calibrate",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Two skills for a coding agent that learns how you work. harvest reads other people's skill packs and keeps only the rules worth keeping. calibrate files what a session taught you.",
   "author": { "name": "Adhikram Maitra", "url": "https://github.com/Adhikram" },
   "homepage": "https://github.com/Adhikram/harvest-calibrate",
