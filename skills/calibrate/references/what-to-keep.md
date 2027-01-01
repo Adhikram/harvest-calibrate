@@ -13,7 +13,7 @@ note steers every session until somebody notices.
 
 - A rule that is already written and was ignored. Writing it twice doesn't help. Move it to where it
   gets read, or turn it into a test or a hook.
-- What the code or `git log` already says.
+- What the code or the git history already says.
 - A one-time request ("make this one blue").
 - A step-by-step story of the session.
 - Something that needs a code fix. Fix the code.

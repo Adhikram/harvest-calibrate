@@ -1,55 +1,45 @@
 # harvest + calibrate
 
-Two skills I use so my coding agent learns how I work, without installing everybody else's skills.
+Two skills I use so my coding agent learns how I work, without adding everybody else's skills.
 
-- **harvest** reads a skill pack somebody made and keeps only the rules worth keeping. It installs nothing.
+- **harvest** reads a skill pack somebody made and keeps only the rules worth keeping. It reads and never runs the pack.
 - **calibrate** runs at the end of a session and files what the session taught us, so the next one starts with it.
 
 Both write into one folder of markdown notes. That folder is what my agent learns from.
 
-## Why I don't just install the pack
+## Why I don't just add the pack
 
 There is always a new pack with fifty skills in it. Most of it I already have, or it is the author's own
-product. A few ideas in it are really good. If I install the pack for those few, I also get the
+product. A few ideas in it are really good. If I add the pack for those few, I also get the
 descriptions of all the other skills in every session, plus scripts I haven't read.
 
 So my agent reads the pack, shows me what is new, and I say which rows go into my notes.
 
 Two of my own runs:
 
-| Pack | Read | Kept | Installed |
-|---|---|---|---|
-| [pstack](https://github.com/cursor/plugins/tree/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a/pstack), by Lauren Tan (poteto) | 53 `SKILL.md` files | 19 rows | nothing |
-| The packs listed in the [ui-skills](https://github.com/ibelick/ui-skills) registry | 66 packs | 47 rows | nothing |
+| Pack | Read | Kept |
+|---|---|---|
+| [pstack](https://github.com/cursor/plugins/tree/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a/pstack), by Lauren Tan (poteto) | 53 `SKILL.md` files | 19 rows |
+| The packs listed in the [ui-skills](https://github.com/ibelick/ui-skills) registry | 66 packs | 47 rows |
 
 pstack is a good pack, and some of my best rules come from it. The run also showed me that
 [one of its skills](https://github.com/cursor/plugins/blob/e43c7ee26e0038c6c1fa8380dd34ce86ff94cb2a/pstack/skills/make-bot-ui/SKILL.md#L89)
-installs Tailscale as root, straight from the web. It uses Tailscale's own installer, so it may be fine
+sets up Tailscale as root, straight from the web. It uses Tailscale's own setup script, so it may be fine
 for you. I want to know it before it runs on my machine, not after.
 
 **[LEARNINGS.md](LEARNINGS.md) has the 15 rules I'd keep first**, each with a link to the exact file it
 came from. If you only take one thing from this repo, take that page.
 
-## Install
-
-Claude Code:
-
-```bash
-claude plugin marketplace add Adhikram/harvest-calibrate
-claude plugin install harvest-calibrate@harvest-calibrate
-```
-
-Or read the two skills first (you should, that is the whole point) and copy the folders `skills/harvest`
-and `skills/calibrate` into `~/.claude/skills/`.
-
-They are plain `SKILL.md` folders with no scripts and no hooks. Other agents that read `SKILL.md` files
-should be able to use them too. I tested this repo in Claude Code only.
-
 ## Set up
 
-Tell your agent where your notes are and to read them. Put this in `~/.claude/CLAUDE.md`:
+Add the plugin from the plugin directory in Claude. You may want to read the two skills first, that is the
+whole point. They are plain `SKILL.md` folders with no scripts and no hooks. I tested them in Claude Code
+only.
 
-```md
+Then tell your agent where your notes are and to read them. You can put this in the instructions your agent
+reads at the start of every session:
+
+```txt
 Notes folder: ~/notes
 At the start of a session read INDEX.md in that folder.
 Then open the files that match the task.
@@ -64,16 +54,16 @@ other layout, they follow yours.
 
 ```txt
 harvest https://github.com/someone/their-skills
-is this skill pack worth installing? <link>
+is this skill pack worth adding? <link>
 calibrate this session
 ```
 
 ### What harvest does
 
-1. Clones the repo and pins the commit. Never runs anything from it.
+1. Makes a local copy of the public repo you name and notes the commit. Never runs anything from it.
 2. Reads every skill, then the files people skip: references, evals, hooks, scripts.
-3. Looks for things you would want to know first: installers that run unread, hidden tracking, hooks, writes to your
-   global config.
+3. Looks for things you would want to know first: setup scripts that run unread, hidden tracking, hooks, writes to
+   your global config.
 4. Checks your notes, so an idea you already have doesn't count as new.
 5. Shows a card with what is new, where it would go and what to skip. **Then it stops.**
 6. Writes only the rows you say yes to, each with a link to the source file at that commit.
@@ -88,7 +78,8 @@ calibrate this session
 3. Drops most of the rest. One-time requests and things git already knows are not worth a note.
 4. Gives each thing one home: this project, any project, current status, or how you work.
 5. Marks how it knows: seen, they said, inferred, or carried over from somewhere else.
-6. Changes the notes about you only after you say yes to the exact line.
+6. Changes the notes about you only after you say yes to the exact line. It never edits your agent's own
+   instructions file.
 
 ## Does it work
 

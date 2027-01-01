@@ -1,6 +1,6 @@
 {
   "name": "harvest-calibrate",
-  "description": "harvest and calibrate: learn from skill packs without installing them, and from your own sessions",
+  "description": "harvest and calibrate: learn from skill packs by reading them, and from your own sessions",
   "owner": { "name": "Adhikram Maitra" },
   "plugins": [
     {

@@ -1,6 +1,6 @@
 # Privacy
 
-Last changed: December 31, 2026
+Last changed: January 1, 2027
 
 harvest and calibrate are two sets of text instructions for your coding agent. There is no server behind
 them, no account, no tracking and no script. I receive no data from you.
@@ -17,7 +17,7 @@ with that company.
 
 - Markdown files in your notes folder, on your machine. harvest asks before it writes. calibrate files
   project lessons and asks before it changes notes about you.
-- harvest also keeps a copy of a pack it cloned, by default in `~/harvest-sources`.
+- harvest also keeps the copy it made of a pack, by default in `~/harvest-sources`.
 
 Notes can hold personal details if your conversation did. calibrate is told never to write passwords,
 tokens, keys or private details about other people. Read what it wrote, above all before you share the
